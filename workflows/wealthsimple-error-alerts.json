@@ -1,0 +1,52 @@
+{
+  "name": "WealthSimple Error Alerts",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
+        "text": "={{ '🚨 WEALTHSIMPLE WORKFLOW FAILED\\n\\nWorkflow: ' + ($json.workflow?.name ?? 'Unknown') + '\\nFailed node: ' + ($json.execution?.lastNodeExecuted ?? 'Trigger or unknown') + '\\nTime: ' + $now.setZone('Africa/Lagos').toFormat('dd MMM yyyy, HH:mm') + ' WAT\\nReview execution details in your private n8n dashboard before retrying.' }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "Send a text message"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}
